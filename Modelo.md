@@ -3,21 +3,20 @@ Esquema de la base de datos:
 ### RootRef : Object
 
 Property | Type | Required | Description
--------- | ---- | -------- | -----------
-`config` | Config | ✔ | Configuraicion de datos variantes.
-`usuarios` | Users | ✔ | El nodo que contiene a los usuarios.
-`favores` | Favores | ✔ | El nodo que contiene a los favores.
-`postulantes` | Postulantes | ✔ | Para cada favor, quienes estan postulados.
-`calificaciones` | Calificaciones | ✔ | Comentarios que hace un solicitante cuando terminan su gauchada.
-`referencias` | Referencias | ✔ | Comentarios que hace un gaucho cuando termina la gauhcada .
-`creditos` | Creditos | ✔ | Los movimientos sobre los creditos de los Usuarios.
-`categorias` | Categorias | ✔ | Las categorias que un usuario puede tener, dado sus creditos.
-
-### Users : Object
-
-Property | Type | Required | Description
--------- | ---- | -------- | -----------
-`id : String` | User | ✔ | Un usuario en particular
+--------: | ---- | -------- | :-----------
+`config` | `Config` | ✔ | Configuraición de datos variantes.
+`users` | `[User]` | ✔ | El nodo que contiene a los usuarios.
+`publications` | `[Publication]` | ✔ | El nodo que contiene a los favores.
+`submissions` | `[Submission]` | ✔ | Para cada favor, quienes estan postulados.
+`qualifications` | `Qualification` | ✔ | Comentarios que hace un solicitante cuando terminan su gauchada.
+`credits` | `[Credit]` | ✔ | Los movimientos sobre los creditos de los Usuarios.
+`categories` | `[Category]` | ✔ | Las categorias que un usuario puede tener, dado sus creditos.
+`comments` | `[Comment]` | ✔ | 
+`transferences` | `[Transference]` | ✔ | 
+`reports` | `[Report]` | ✔ | 
+`scores` | `[Score]` | ✔ | 
+`states` | `[State]` | ✔ | 
+`⁠⁠⁠achievements`| `⁠⁠⁠[Achievements` | ✔ | 
 
 ### User : Object
 
@@ -28,11 +27,11 @@ Property | Type | Required | Description
 `fechaNacimiento` | String | ✔ | 
 `ciudad` | String | ✔ | 
 
-### Favore : Object
+### Publication : Object
 
 Property | Type | Required | Description
 -------- | ---- | -------- | -----------
-`solicitante` | String | ✔ | id del usuario que solicita
+`user` | String | ✔ | id del usuario que solicita
 `texto` | String | ✔ |  texto del favor
 `gaucho` | String | | id postulante seleccionado
 `photo` | URL | | imagen del favor
@@ -43,20 +42,20 @@ Property | Type | Required | Description
 -------- | ---- | -------- | -----------
 `id : String` | Postulante | ✔ | Postulantes para el favor de id `id`
 
-### Postulante : Object
+### Submission : Object
 
 Property | Type | Required | Description
 -------- | ---- | -------- | -----------
 `id : String` | Boolean | ✔ | Si el usuario de id `id` es postulante
 
-### Calificacion : Object
+### Qualification : Object
 
 Property | Type | Required | Description
 -------- | ---- | -------- | -----------
 `texto` | String | ✔ | Comentario dela calificacion
 `puntos` | Number| ✔ | puntos de calificacion
 
-### Credito : Object
+### Credit : Object
 
 Property | Type | Required | Description
 -------- | ---- | -------- | -----------
@@ -64,7 +63,7 @@ Property | Type | Required | Description
 `cantidad` | Number| ✔ | cantida de creditos movidos
 `fecha` | Date | ✔ | fecha del movimiento
 
-### Categoria : Object
+### Category : Object
 
 Property | Type | Required | Description
 -------- | ---- | -------- | -----------
@@ -78,15 +77,14 @@ Property | Type | Required | Description
 {
     "config" {
         "procioCredito" : 50
-    }.
-    "usuarios": {
-        "Ui123dF" : {
-            "nombre": "Matías"
-            "apellido" : "Pierobon"...
-        }
-        ...
     },
-    "favores": {}
+    "users": {
+        "Ui123dF" : {
+            "nombre": "Matías",
+            "apellido" : "Pierobon"
+        }
+    },
+    "submissions": {}
 }
 ```
 
