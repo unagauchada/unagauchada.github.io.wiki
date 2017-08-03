@@ -4,7 +4,7 @@ Esquema de la base de datos:
 
 Property | Type | Required | Description
 --------: | ---- | -------- | :-----------
-`config` | `Config` | ✔ | Configuraición de datos variantes.
+`config` | `Config` |  | Configuraición de datos variantes.
 `users` | `[User]` | ✔ | El nodo que contiene a los usuarios.
 `publications` | `[Publication]` | ✔ | El nodo que contiene a los favores.
 `submissions` | `[Submission]` | ✔ | Para cada favor, quienes estan postulados.
