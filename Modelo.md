@@ -75,7 +75,7 @@ Property | Type | Required | Description
 
 ```json
 {
-    "config" {
+    "config": {
         "procioCredito" : 50
     },
     "users": {
